@@ -18,7 +18,7 @@ export type AccelerationStats = {
 export class AccelerationStatsComponent implements OnInit, OnChanges {
   @Input() timespan: '24h' | '1m' | '1y' | 'all' = '1y';
   accelerationStats$: Observable<AccelerationStats>;
-  blocksInPeriod: number = 7 * 144;
+  blocksInPeriod: number = 365 * 144;
 
   constructor(
     private servicesApiService: ServicesApiServices
@@ -42,7 +42,7 @@ export class AccelerationStatsComponent implements OnInit, OnChanges {
         this.blocksInPeriod = 30.5 * 144;
         break;
       case '1y':
-        this.blocksInPeriod = 30.5 * 144 * 365;
+        this.blocksInPeriod = 144 * 365;
         break;  
       case 'all':
         this.blocksInPeriod = Infinity;
