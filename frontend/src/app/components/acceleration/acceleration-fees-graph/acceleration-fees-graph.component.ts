@@ -186,7 +186,7 @@ export class AccelerationFeesGraphComponent implements OnInit, OnChanges, OnDest
               }
             } else if (tick && tick.seriesName === 'Accelerated') {
               tooltip += `${tick.marker} ${tick.seriesName}: ${formatNumber(tick.data[1], this.locale, '1.0-0')}<br>`;
-            }  
+            }
           }
           tooltip += `<small>` + $localize`Around block: ${ticks[0].data[2]}` + `</small>`;
 

@@ -17,6 +17,13 @@ export class ServerHealthComponent implements OnInit {
   interval: number;
   now: number = Date.now();
 
+  repoMap = {
+    frontend: 'mempool',
+    hybrid: 'mempool.space',
+    backend: 'mempool',
+    electrs: 'electrs',
+  };
+
   constructor(
     private websocketService: WebsocketService,
     private stateService: StateService,
@@ -82,6 +89,10 @@ export class ServerHealthComponent implements OnInit {
       return '🇺🇸';
     } else if (host.includes('.va1.')) {
       return '🇺🇸';
+    } else if (host.includes('.sg1.')) {
+      return '🇸🇬';
+    } else if (host.includes('.hnl.')) {
+      return '🤙';
     } else {
       return '';
     }
